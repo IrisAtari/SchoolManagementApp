@@ -1,0 +1,206 @@
+﻿<UserControl x:Class="SchoolManagementApp.View.Schedule.ScheduleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="700" d:DesignWidth="1000"
+             Background="#F5F5F5" FontFamily="{DynamicResource MaterialDesignFont}"
+             xmlns:local="clr-namespace:SchoolManagementApp">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+
+        <local:TimeConverter x:Key="TimeConverter" />
+    </UserControl.Resources>
+
+    <materialDesign:DialogHost IsOpen="{Binding IsDialogOpen}" Identifier="RootDialogSchedule" DialogTheme="Inherit">
+
+        <materialDesign:DialogHost.DialogContent>
+            <Border Background="White" CornerRadius="10" Width="550" Padding="25" Margin="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                        <materialDesign:PackIcon Kind="CalendarEdit" Width="30" Height="30" Foreground="{DynamicResource PrimaryHueMidBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding DialogTitle}" FontSize="22" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBox materialDesign:HintAssist.Hint="Môn học"
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                     Text="{Binding EditingSchedule.Subject}" Margin="0,0,0,20"/>
+
+                            <DatePicker materialDesign:HintAssist.Hint="Ngày học"
+                                        SelectedDate="{Binding EditingSchedule.Date}"
+                                        Language="vi-VN" 
+                                        Style="{StaticResource MaterialDesignFloatingHintDatePicker}"
+                                        Margin="0,0,0,20"/>
+
+                            <ComboBox materialDesign:HintAssist.Hint="Phòng học"
+                                      IsEditable="True"
+                                      materialDesign:HintAssist.HelperText="Gõ tên phòng để tìm..."
+                                      ItemsSource="{Binding AvailableRooms}"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Code"
+                                      SelectedValue="{Binding EditingSchedule.RoomId}"
+                                      Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                      Margin="0,0,0,20"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBox materialDesign:HintAssist.Hint="Lớp học (VD: CNTT K15)"
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                                     Text="{Binding EditingSchedule.ClassName}" Margin="0,0,0,20"/>
+
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <materialDesign:TimePicker Grid.Column="0" materialDesign:HintAssist.Hint="Bắt đầu"
+                               Is24Hours="True"
+                               SelectedTime="{Binding EditingSchedule.StartTime, Converter={StaticResource TimeConverter}}"/>
+
+                                <materialDesign:TimePicker Grid.Column="2" materialDesign:HintAssist.Hint="Kết thúc"
+                               Is24Hours="True"
+                               SelectedTime="{Binding EditingSchedule.EndTime, Converter={StaticResource TimeConverter}}"/>
+                            </Grid>
+
+                            <ComboBox materialDesign:HintAssist.Hint="Giáo viên giảng dạy"
+                                      IsEditable="True"
+                                      materialDesign:HintAssist.HelperText="Gõ tên GV để tìm..."
+                                      ItemsSource="{Binding AvailableTeachers}"
+                                      DisplayMemberPath="DisplayName"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding EditingSchedule.TeacherId}"
+                                      Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                                      Margin="0,0,0,20"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <ComboBox materialDesign:HintAssist.Hint="Trạng thái"
+                               Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                               Text="{Binding EditingSchedule.Status}" Margin="0,0,0,25">
+                        <ComboBoxItem Content="Đã lên lịch"/>
+                        <ComboBoxItem Content="Đang diễn ra"/>
+                        <ComboBoxItem Content="Đã kết thúc"/>
+                        <ComboBoxItem Content="Hủy bỏ"/>
+                    </ComboBox>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="HỦY BỎ" Command="{Binding CancelCommand}" 
+                                Style="{StaticResource MaterialDesignFlatButton}" Foreground="Gray"/>
+                        <Button Content="LƯU LẠI" Command="{Binding SaveCommand}" 
+                                Style="{StaticResource MaterialDesignRaisedButton}" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </materialDesign:DialogHost.DialogContent>
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="QUẢN LÝ LỊCH HỌC" FontSize="24" FontWeight="Bold" Foreground="#0F1724" VerticalAlignment="Center"/>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                   
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <DatePicker Width="140" materialDesign:HintAssist.Hint="Lọc theo ngày"
+                                SelectedDate="{Binding FilterDate}" Margin="0,0,10,0" 
+                                VerticalAlignment="Bottom" Language="vi-VN"/>
+
+                        <Button Content="X" ToolTip="Xóa lọc ngày" Command="{Binding ClearFilterCommand}" 
+                            Style="{StaticResource MaterialDesignToolButton}" Margin="0,0,15,0" Foreground="Red"/>
+
+                        <TextBox Width="220" materialDesign:HintAssist.Hint="Tìm môn / lớp / GV..."
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Height="40" Padding="10,0" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+
+                        <Button Content="Xuất CSV" Command="{Binding ExportCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,10,0"/>
+
+                        <Button Content="Thêm lịch" Command="{Binding AddCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Background="#10B981" BorderBrush="#10B981">
+                            <Button.ContentTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Plus" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Thêm mới" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </Button.ContentTemplate>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <materialDesign:Card Grid.Row="1" VerticalAlignment="Stretch" UniformCornerRadius="5" Padding="0">
+                <DataGrid ItemsSource="{Binding ScheduleView}" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column"
+                          Background="White" BorderThickness="0" RowHeight="50">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ngày" Binding="{Binding Date, StringFormat=dd/MM/yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Bắt đầu" Binding="{Binding StartTime, StringFormat=hh\\:mm}"  Width="80" />
+                        <DataGridTextColumn Header="Kết thúc"  Binding="{Binding EndTime, StringFormat=hh\\:mm}"  Width="80"/>
+
+                        <DataGridTextColumn Header="Môn học" Binding="{Binding Subject}" Width="*" FontWeight="Bold"/>
+
+                        <DataGridTextColumn Header="Lớp" Binding="{Binding ClassName}" Width="100"/>
+                        <DataGridTextColumn Header="Phòng" Binding="{Binding RoomName}" Width="100"/>
+                        <DataGridTextColumn Header="Giáo viên" Binding="{Binding TeacherName}" Width="150"/>
+
+                        <DataGridTemplateColumn Header="Trạng thái" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="#E0F2F1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#00695C" FontWeight="SemiBold"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="Thao tác" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button ToolTip="Sửa" Style="{StaticResource MaterialDesignIconButton}"
+                                                Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}">
+                                            <materialDesign:PackIcon Kind="Pencil" Foreground="#2196F3"/>
+                                        </Button>
+                                        <Button ToolTip="Xóa" Style="{StaticResource MaterialDesignIconButton}"
+                                                Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}">
+                                            <materialDesign:PackIcon Kind="Delete" Foreground="#F44336"/>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </materialDesign:Card>
+        </Grid>
+    </materialDesign:DialogHost>
+</UserControl>

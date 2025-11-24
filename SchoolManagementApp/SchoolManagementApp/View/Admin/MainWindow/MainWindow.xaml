@@ -1,0 +1,170 @@
+﻿<Window x:Class="SchoolManagementApp.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:uc="clr-namespace:SchoolManagementApp.UserControllerSchooll"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Name="mainWindow"
+        Title="Hệ thống quản lý" Height="750" Width="1280"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="NoResize"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        Background="#F0F2F5">
+
+    <Window.Resources>
+        <Style x:Key="MenuButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Foreground" Value="#A0AEC0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="Background" Value="#1A202C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="MenuExpanderStyle" TargetType="Expander" BasedOn="{StaticResource MaterialDesignExpander}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#111827">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="25,30,0,30">
+                    <materialDesign:PackIcon Kind="School" Width="35" Height="35" Foreground="#6366F1" VerticalAlignment="Center"/>
+                    <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="EDU MANAGER" FontWeight="Bold" FontSize="18" Foreground="White"/>
+                        <TextBlock Text="Admin Dashboard" FontSize="11" Foreground="#6B7280"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel Margin="10,0">
+                        <TextBlock Text="TỔNG QUAN" Foreground="#4B5563" FontSize="11" FontWeight="Bold" Margin="15,0,0,5"/>
+
+                        <Button Content="Trang chủ" Command="{Binding ShowHomeCommand}" Style="{StaticResource MenuButtonStyle}">
+                            <Button.ContentTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="ViewDashboard" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </Button.ContentTemplate>
+                        </Button>
+
+                        <Separator Background="#1F2937" Margin="10,15"/>
+
+                        <TextBlock Text="QUẢN LÝ DỮ LIỆU" Foreground="#4B5563" FontSize="11" FontWeight="Bold" Margin="15,0,0,5"/>
+
+                        <Expander Header="Danh mục chính" IsExpanded="True" Style="{StaticResource MenuExpanderStyle}">
+                            <StackPanel Margin="15,0,0,0">
+                                <Button Content="Tài khoản" Command="{Binding ShowAccountCommand}" Visibility="{Binding IsAccountVisible}" Style="{StaticResource MenuButtonStyle}"/>
+                                <Button Content="Giảng đường" Command="{Binding LectureHallCommand}" Visibility="{Binding IsLectureHallVisible}" Style="{StaticResource MenuButtonStyle}"/>
+                                <Button Content="Thiết bị" Command="{Binding DeviceManagementCommand}" Visibility="{Binding IsLectureHallVisible}" Style="{StaticResource MenuButtonStyle}"/>
+                            </StackPanel>
+                        </Expander>
+
+                        <Expander Header="Lịch &amp; Đào tạo" IsExpanded="True" Style="{StaticResource MenuExpanderStyle}">
+                            <StackPanel Margin="15,0,0,0">
+                                <Button Content="Lịch học" Command="{Binding OpenScheduleCommand}" Style="{StaticResource MenuButtonStyle}"/>
+                                <Button Content="Lịch thi" Command="{Binding OpenExamScheduleCommand}" Style="{StaticResource MenuButtonStyle}"/>
+                                <Button Content="Duyệt yêu cầu" Command="{Binding ApproveRequestCommand}" Visibility="{Binding IsRequestVisible}" Style="{StaticResource MenuButtonStyle}"/>
+                            </StackPanel>
+                        </Expander>
+
+                        <Expander Header="Hệ thống" Visibility="{Binding IsSystemVisible}" Style="{StaticResource MenuExpanderStyle}">
+                            <StackPanel Margin="15,0,0,0">
+                                <Button Content="Phân quyền" Command="{Binding OpenRolesCommand}" Style="{StaticResource MenuButtonStyle}"/>
+                                <Button Content="Sao lưu dữ liệu" Command="{Binding BackupCommand}" Style="{StaticResource MenuButtonStyle}"/>
+                                <Button Content="Cấu hình thông báo" Command="{Binding ConfigureNotificationsCommand}" Style="{StaticResource MenuButtonStyle}"/>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Row="2" Background="#1F2937" Padding="15,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <materialDesign:PackIcon Kind="AccountCircle" Width="40" Height="40" Foreground="White"/>
+
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding CurrentUser.DisplayName}" Foreground="White" FontWeight="SemiBold"/>
+                            <TextBlock Text="Quản trị viên" FontSize="11" Foreground="#9CA3AF"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Style="{StaticResource MaterialDesignIconForegroundButton}" 
+                                Command="{Binding OpenEditProfileCommand}" ToolTip="Sửa thông tin" Margin="0,0,5,0">
+                            <materialDesign:PackIcon Kind="AccountCog" Foreground="#6366F1"/>
+                        </Button>
+
+                        <Button Grid.Column="3" Style="{StaticResource MaterialDesignIconForegroundButton}" 
+                                Command="{Binding LogoutCommand}" CommandParameter="{Binding ElementName=mainWindow}" ToolTip="Đăng xuất">
+                            <materialDesign:PackIcon Kind="Logout" Foreground="#F87171"/>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <uc:ControlBarUC />
+
+                <Grid Margin="40,0,150,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        
+
+                        <TextBlock Text="{Binding CurrentPageTitle}" 
+                                   FontSize="16" FontWeight="Bold" Foreground="White" 
+                                   VerticalAlignment="Center" 
+                                   TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <materialDesign:Badged Badge="3" BadgeBackground="#FFC107" Margin="0,0,20,0">
+                            <materialDesign:PackIcon Kind="Bell" Width="20" Height="20" Foreground="White"/>
+                        </materialDesign:Badged>
+                        <materialDesign:PackIcon Kind="Cog" Width="20" Height="20" Foreground="White"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="0"/>
+        </Grid>
+    </Grid>
+</Window>

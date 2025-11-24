@@ -1,0 +1,58 @@
+﻿<UserControl x:Class="SchoolManagementApp.View.Teacher.TeacherReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800" Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="BÁO CÁO SỰ CỐ &amp; HỎNG HÓC" FontSize="24" FontWeight="Bold" Foreground="#D32F2F" Margin="0,0,0,20"/>
+
+        <materialDesign:Card Grid.Row="1" Padding="30" VerticalAlignment="Top" Width="600" HorizontalAlignment="Left" UniformCornerRadius="10">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <materialDesign:PackIcon Kind="Tools" Width="30" Height="30" Foreground="#D32F2F" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="Thông tin sự cố" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <ComboBox ItemsSource="{Binding AvailableRooms}" 
+                          SelectedItem="{Binding SelectedRoom}"
+                          DisplayMemberPath="Name"
+                          materialDesign:HintAssist.Hint="Sự cố xảy ra ở phòng nào?"
+                          Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                          Margin="0,0,0,20" FontSize="14"/>
+
+                <ComboBox ItemsSource="{Binding AvailableDevices}" 
+                          SelectedItem="{Binding SelectedDevice}"
+                          DisplayMemberPath="Name"
+                          materialDesign:HintAssist.Hint="Thiết bị gặp sự cố (Chọn danh sách)"
+                          Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                          Margin="0,0,0,20" FontSize="14"/>
+
+                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Mô tả chi tiết (VD: Máy chiếu không lên hình, Mất tiếng...)"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Height="120" TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,30" FontSize="14"
+                         BorderBrush="#D32F2F"/>
+
+                <Button Command="{Binding SubmitCommand}"
+                        Content="GỬI BÁO CÁO"
+                        Height="50" FontSize="16" FontWeight="Bold"
+                        Background="#D32F2F" BorderBrush="#D32F2F">
+                    <Button.Effect>
+                        <DropShadowEffect ShadowDepth="2" BlurRadius="5" Opacity="0.3"/>
+                    </Button.Effect>
+                </Button>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>

@@ -1,0 +1,20 @@
+﻿SchoolManagementApp
+1.0.0.0
+
+winexe
+C#
+.cs
+D:\Co so nganh\SchoolManagementApp\SchoolManagementApp\obj\Debug\net8.0-windows\
+SchoolManagementApp
+none
+false
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+D:\Co so nganh\SchoolManagementApp\SchoolManagementApp\App.xaml
+23-1851602420
+
+65-1505550428
+2361438232689
+LoginWindow.xaml;RerourceXAML\MainResource.xaml;SegisterWindow.xaml;UserControllerSchooll\ControlBarUC.xaml;View\Admin\AccountManagement\AccountManagementView.xaml;View\Admin\AdminHomeView.xaml;View\Admin\DeviceManagement\DeviceManagementView.xaml;View\Admin\EditProfileWindow.xaml;View\Admin\LectureHall\LectureHallView.xaml;View\Admin\MainWindow\MainWindow.xaml;View\Admin\Schedule\ExamScheduleView.xaml;View\Admin\Schedule\RequestApprovalView.xaml;View\Admin\Schedule\ScheduleView.xaml;View\Admin\Systems\BackupView.xaml;View\Admin\Systems\NotificationConfigView.xaml;View\Admin\Systems\RoleManagementView.xaml;View\Student\StudentHomeView.xaml;View\Student\StudentMainWindow.xaml;View\Teacher\TeacherBookingView.xaml;View\Teacher\TeacherHomeView.xaml;View\Teacher\TeacherMainWindow.xaml;View\Teacher\TeacherReportView.xaml;View\Teacher\TeacherRequestsView.xaml;
+
+True
+

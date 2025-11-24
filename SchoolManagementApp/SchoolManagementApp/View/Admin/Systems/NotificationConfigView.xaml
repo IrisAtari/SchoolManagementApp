@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="SchoolManagementApp.View.Admin.NotificationConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="#F5F5F5" FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CẤU HÌNH THÔNG BÁO" FontSize="24" FontWeight="Bold" Foreground="#0F1724" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+
+                <materialDesign:Card Padding="20" UniformCornerRadius="8" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Cài đặt gửi tự động" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="Gửi Email khi có yêu cầu mới"/>
+                            <ToggleButton IsChecked="{Binding EnableEmail}" HorizontalAlignment="Right"/>
+                        </DockPanel>
+
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="Gửi SMS cảnh báo sự cố"/>
+                            <ToggleButton IsChecked="{Binding EnableSMS}" HorizontalAlignment="Right"/>
+                        </DockPanel>
+
+                        <Button Command="{Binding SaveConfigCommand}" Content="Lưu cài đặt" Style="{StaticResource MaterialDesignOutlinedButton}" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </materialDesign:Card>
+
+                <materialDesign:Card Padding="20" UniformCornerRadius="8">
+                    <StackPanel>
+                        <TextBlock Text="Gửi thông báo mới" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+
+                        <TextBox materialDesign:HintAssist.Hint="Tiêu đề thông báo" 
+                                 Text="{Binding MsgTitle}" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,0,0,15"/>
+
+                        <ComboBox materialDesign:HintAssist.Hint="Gửi đến đối tượng"
+                                  SelectedValue="{Binding SelectedTarget}"
+                                  Style="{StaticResource MaterialDesignFloatingHintComboBox}" Margin="0,0,0,15">
+                            <ComboBoxItem Content="Tất cả"/>
+                            <ComboBoxItem Content="Giảng viên"/>
+                            <ComboBoxItem Content="Sinh viên"/>
+                        </ComboBox>
+
+                        <TextBox materialDesign:HintAssist.Hint="Nội dung chi tiết"
+                                 Text="{Binding MsgContent}"
+                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Height="100" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
+
+                        <Button Command="{Binding SendNotificationCommand}" Content="GỬI NGAY" 
+                                Style="{StaticResource MaterialDesignRaisedButton}" Background="#673AB7" BorderBrush="#673AB7"/>
+                    </StackPanel>
+                </materialDesign:Card>
+            </StackPanel>
+
+            <materialDesign:Card Grid.Column="1" Padding="0" UniformCornerRadius="8" VerticalAlignment="Stretch">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Background="#673AB7" Padding="15">
+                        <TextBlock Text="LỊCH SỬ GỬI THÔNG BÁO" Foreground="White" FontWeight="Bold" FontSize="16"/>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding HistoryList}" AutoGenerateColumns="False" 
+                              CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" Background="White">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ngày gửi" Binding="{Binding CreatedDate, StringFormat=dd/MM/yyyy HH:mm}" Width="120"/>
+                            <DataGridTextColumn Header="Tiêu đề" Binding="{Binding Title}" Width="200" FontWeight="SemiBold"/>
+                            <DataGridTextColumn Header="Đối tượng" Binding="{Binding TargetRole}" Width="100"/>
+                            <DataGridTemplateColumn Header="Trạng thái" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <materialDesign:PackIcon Kind="CheckCircle" Foreground="Green" Width="20" Height="20"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,210 @@
+﻿<UserControl x:Class="SchoolManagementApp.View.Admin.Schedule.RequestApprovalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" d:DesignHeight="700" d:DesignWidth="1000"
+             Background="#F5F5F5" FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header & Toolbar -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="DUYỆT YÊU CẦU " FontSize="24" FontWeight="Bold" Foreground="#0F1724" VerticalAlignment="Center"/>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+
+                <!-- THANH CÔNG CỤ (Full Option) -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+
+                    <!-- 1. Tìm kiếm -->
+                    <TextBox Width="200" materialDesign:HintAssist.Hint="Tìm kiếm..."
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Height="40" Padding="10,0" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+
+                    <!-- 2. Lọc Loại Yêu Cầu (Mới) -->
+                    <ComboBox Width="140" materialDesign:HintAssist.Hint="Loại yêu cầu"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          ItemsSource="{Binding FilterRequestTypes}"
+                          SelectedItem="{Binding SelectedRequestType}"
+                          Height="40" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+
+                    <!-- 3. Lọc Trạng Thái -->
+                    <ComboBox Width="150" materialDesign:HintAssist.Hint="Trạng thái"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          SelectedValue="{Binding SelectedStatus, Mode=TwoWay}"
+                          SelectedValuePath="Content" 
+                          Height="40" Padding="10,8" VerticalContentAlignment="Center" Margin="0,0,10,0">
+
+                        <ComboBoxItem Content="Tất cả trạng thái"/>
+                        <ComboBoxItem Content="Chờ duyệt"/>
+                        <ComboBoxItem Content="Đã duyệt"/>
+                        <ComboBoxItem Content="Từ chối"/>
+                    </ComboBox>
+
+                    <!-- 4. Nút Xóa Lọc -->
+                    <Button Command="{Binding ClearFilterCommand}"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        ToolTip="Xóa bộ lọc" Width="40" Height="40" Padding="0" Margin="0,0,10,0"
+                        BorderBrush="#EF4444" Foreground="#EF4444">
+                        <materialDesign:PackIcon Kind="FilterOff" Width="20" Height="20"/>
+                    </Button>
+
+                    <Button Content="Xuất CSV" Command="{Binding ExportCommand}"
+                        Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,10,0"/>
+
+                    <Button Content="Làm mới" Command="{Binding RefreshCommand}"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Background="#2196F3" BorderBrush="#2196F3"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- DataGrid -->
+        <materialDesign:Card Grid.Row="1" VerticalAlignment="Stretch" UniformCornerRadius="5" Padding="0">
+            <DataGrid ItemsSource="{Binding RequestView}" AutoGenerateColumns="False" 
+                      CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column"
+                      Background="White" BorderThickness="0" RowHeight="55">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Ngày gửi" Binding="{Binding CreatedDate, StringFormat=dd/MM/yyyy HH:mm}" Width="140"/>
+                    <DataGridTextColumn Header="Người gửi" Binding="{Binding RequesterName}" Width="150" FontWeight="SemiBold"/>
+                    <DataGridTextColumn Header="Loại" Binding="{Binding RequestType}" Width="120"/>
+                    <DataGridTextColumn Header="Phòng" Binding="{Binding RoomId}" Width="100" FontWeight="Bold"/>
+
+                    <DataGridTextColumn Header="Nội dung" Binding="{Binding Content}" Width="*">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                <Setter Property="MaxHeight" Value="45"/>
+                                <Setter Property="Padding" Value="0,5"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <!-- Trạng thái -->
+                    <DataGridTemplateColumn Header="Trạng thái" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="10" Padding="10,4" HorizontalAlignment="Left">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Chờ duyệt">
+                                                    <Setter Property="Background" Value="#FFF3E0"/>
+                                                    <!-- Cam nhạt -->
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Đã duyệt">
+                                                    <Setter Property="Background" Value="#E8F5E9"/>
+                                                    <!-- Xanh nhạt -->
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Từ chối">
+                                                    <Setter Property="Background" Value="#FFEBEE"/>
+                                                    <!-- Đỏ nhạt -->
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Status}" FontWeight="Bold" FontSize="12">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Chờ duyệt">
+                                                        <Setter Property="Foreground" Value="#FF9800"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Đã duyệt">
+                                                        <Setter Property="Foreground" Value="#4CAF50"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Từ chối">
+                                                        <Setter Property="Foreground" Value="#F44336"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- CỘT THAO TÁC THÔNG MINH -->
+                    <DataGridTemplateColumn Header="Thao tác" Width="150">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                                    <!-- Nút Duyệt (Ẩn khi đã xong) -->
+                                    <Button ToolTip="Chấp thuận" Command="{Binding DataContext.ApproveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" >
+                                        <materialDesign:PackIcon Kind="CheckCircle" Width="24" Height="24" Foreground="#4CAF50"/>
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Chờ duyệt">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                    <!-- Nút Từ chối (Ẩn khi đã xong) -->
+                                    <Button ToolTip="Từ chối" Command="{Binding DataContext.RejectCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+                                        <materialDesign:PackIcon Kind="CloseCircle" Width="24" Height="24" Foreground="#F44336"/>
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Chờ duyệt">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+
+                                    <!-- Chữ thay thế khi đã xong -->
+                                    <TextBlock Text="Đã xử lý" Foreground="Gray" FontStyle="Italic" VerticalAlignment="Center" FontSize="12">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Chờ duyệt">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>
