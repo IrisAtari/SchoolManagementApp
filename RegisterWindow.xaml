@@ -65,11 +65,10 @@
                 <Grid Grid.Row="3">
                     <StackPanel Width="300  " HorizontalAlignment="Center"  VerticalAlignment="Bottom" >
                         <PasswordBox    
-        MaterialDesign:HintAssist.Hint="Nhâp lại mật khẩu"
-        MaterialDesign:TextFieldAssist.HasClearButton="True"
-        IsEnabled="{Binding ElementName=RevealPasswordFilledEnabled, Path=IsChecked}"
-  
-        Style="{StaticResource MaterialDesignFilledRevealPasswordBox}" />
+                            MaterialDesign:HintAssist.Hint="Nhâp lại mật khẩu"
+                            MaterialDesign:TextFieldAssist.HasClearButton="True"  
+                            IsEnabled="{Binding ElementName=RevealPasswordFilledEnabled, Path=IsChecked}"
+                            Style="{StaticResource MaterialDesignFilledRevealPasswordBox}" />
                     </StackPanel>
                 </Grid>
                 <Grid Grid.Row="4">
